@@ -408,4 +408,4 @@ DistErr: 1.181074, NCC: 93.834752, ParaErr: 0.708001
 DistErr: 0.756847, NCC: 92.846364, ParaErr: 0.345264
 DistErr: 1.052926, NCC: 97.751015, ParaErr: 0.725876
 EUReg/
-DistErr: 1.56 +- 0.81 mm, NCC: 93.75 +- 6.75 %, SSIM: 75.71 +- 11.25 %, TransErr: 0.82 +- 0.58 mm , RotErr: 2.59 +- 1.63, ParamNCC: 96.49 +- 5.68 %, FPS: 212
+DistErr: 1.56 +- 0.81 mm, NCC: 93.75 +- 6.75 %, SSIM: 75.71 +- 11.25 %, TransErr: 0.82 +- 0.58 mm , RotErr: 2.59 +- 1.63, ParamNCC: 96.49 +- 5.68 %, FPS: 210

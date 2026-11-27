@@ -4,3 +4,4 @@ logs/
 train.out
 showdata/
 __pycache__/
+plots/
