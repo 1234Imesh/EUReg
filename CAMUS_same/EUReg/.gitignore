@@ -1,0 +1,6 @@
+Data/
+experiments/
+logs/
+train.out
+showdata/
+__pycache__/

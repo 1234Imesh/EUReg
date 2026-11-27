@@ -46,7 +46,7 @@ class Logger(object):
         pass
 
 
-GPU_iden = 3
+GPU_iden = 0
 
 
 def main():
@@ -70,7 +70,7 @@ def main():
 
     epoch_start = 0
     max_epoch = 1000
-    cont_training = False
+    cont_training = True
 
     '''
     Initialize model
@@ -85,10 +85,10 @@ def main():
     If continue from previous training
     '''
     if cont_training:
-        # epoch_start = 384
+        epoch_start = 400
         model_dir = 'experiments/CAMUS/' + save_dir
         updated_lr = round(lr * np.power(1 - (epoch_start) / max_epoch, 0.9), 8)
-        best_model = torch.load(model_dir+'ParaErr1.1695_DistErr2.5609_epoch585.pth.tar')['state_dict']
+        best_model = torch.load(model_dir+'ParaErr1.2477_DistErr2.6486_epoch399.pth.tar')['state_dict']
         model.load_state_dict(best_model)
         # print(model_dir + natsorted(os.listdir(model_dir))[-1])
     else:
@@ -205,7 +205,7 @@ def adjust_learning_rate(optimizer, epoch, MAX_EPOCHES, INIT_LR, power=0.9):
         param_group['lr'] = round(INIT_LR * np.power(1 - (epoch) / MAX_EPOCHES, power), 8)
 
 
-def save_checkpoint(state, save_dir='models', filename='checkpoint.pth.tar', max_model_num=20):
+def save_checkpoint(state, save_dir='models', filename='checkpoint.pth.tar', max_model_num=1000):
     torch.save(state, save_dir + filename)
     model_lists = natsorted(glob.glob(save_dir + '*'))
     while len(model_lists) > max_model_num:
