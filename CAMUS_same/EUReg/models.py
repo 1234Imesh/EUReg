@@ -109,7 +109,7 @@ class FrameRigidTransformer(nn.Module):
         M[:, 2, 0] = -sj
         M[:, 2, 1] = cj * si
         M[:, 2, 2] = cj * ci
-        M[:, :3, 3] = input_dof[:, :3]  # 平移分量
+        M[:, :3, 3] = input_dof[:, :3]  # 平移分量 = translation component
 
         return M
 
@@ -294,7 +294,7 @@ class RotationNet(nn.Module):
         super(RotationNet, self).__init__()
 
         self.vol_shape = vol_shape
-        self.R = math.sqrt((vol_shape[1] // 2) ** 2 + (vol_shape[2] // 2) ** 2)
+        self.R = math.sqrt((vol_shape[1] // 2) ** 2 + (vol_shape[2] // 2) ** 2) # to find the circum radius
         # Feature extraction with convolutional layers
         self.conv1 = nn.Conv2d(input_channels, 32, kernel_size=3, stride=1, padding=1)
         self.conv2 = nn.Conv2d(32, 64, kernel_size=3, stride=1, padding=1)
@@ -312,6 +312,7 @@ class RotationNet(nn.Module):
 
     def norm_rot_flow(self, flow, dof_trans):
         n_rotflow = flow - dof_trans
+        # Normalize the rotation flow by the circum radius
         return n_rotflow/self.R
 
     def forward(self, x, dof_trans):
@@ -345,8 +346,11 @@ class EUReg(nn.Module):
         deep_vol_shape = [s // 2 ** (L - 1) for s in vol_shape]
         self.deep_vol_shape = deep_vol_shape
 
+
         self.CDFE = CDFE(vol_inshape=deep_vol_shape, slice_inshape=deep_vol_shape[1:],
-                       in_channels_2d=2 ** (L - 1) * c, in_channels_3d=2 ** (L - 1) * c, dim=dim)
+                       in_channels_2d=2 ** (L - 1) * c, in_channels_3d=2 ** (L - 1) * c, dim=dim) # (4, 16, 16,), (16, 16,)
+        
+        # L = 4 (no of poolings - 1)
 
         self.transnet = TransNet(vol_shape, deep_vol_shape)
         self.rotnet = RotationNet(deep_vol_shape, input_channels=3)

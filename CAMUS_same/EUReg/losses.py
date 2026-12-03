@@ -190,12 +190,13 @@ class CornerDistLoss(nn.Module):
 
         return M
 
-    def forward(self, pred_pose, target_pose):
+    def forward(self, pred_pose, target_pose): # measures DE distance error
         # five landmarks
         predict = self.dof2mat(pred_pose)
         label = self.dof2mat(target_pose)
+        # the values come from the earlier work that this was adopted from
         corner1 = torch.tensor([-114 / 2.0, -114 / 2.0, 0, 1], dtype=torch.float32, device=pred_pose.device).unsqueeze(
-            1)
+            1) 
         corner2 = torch.tensor([-114 / 2.0, 114 / 2.0, 0, 1], dtype=torch.float32, device=pred_pose.device).unsqueeze(1)
         corner3 = torch.tensor([114 / 2.0, -114 / 2.0, 0, 1], dtype=torch.float32, device=pred_pose.device).unsqueeze(1)
         corner4 = torch.tensor([114 / 2.0, 114 / 2.0, 0, 1], dtype=torch.float32, device=pred_pose.device).unsqueeze(1)
